@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Local databases & runtime data
+data/db/*.db
+data/db/*.sqlite
+data/db/*.sqlite3
+data/db/*.db-wal
+data/db/*.db-shm
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+data/simulated_patrols/
+data/annotations/
+data/eval_samples/
+data/yolo_results/
+
+# Downloaded model weights
+models/*.pt
+models/*.onnx
+*.pt
+*.onnx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

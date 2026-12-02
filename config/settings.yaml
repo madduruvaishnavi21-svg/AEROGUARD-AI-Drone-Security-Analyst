@@ -1,0 +1,70 @@
+project_name: "AEROGUARD AI"
+
+storage:
+  db_path: "data/db/aeroguard.db"
+
+ingestion:
+  allowed_mime_types:
+    - "image/jpeg"
+    - "image/png"
+    - "image/webp"
+  max_file_size_mb: 20
+
+zones:
+  default_sensitivity: "standard"
+  restricted_zones:
+    - "perimeter-north-gate"
+    - "loading-bay-restricted"
+    - "substation-alpha"
+    - "restricted_perimeter"
+
+scoring:
+  after_hours_start_utc: 22
+  after_hours_end_utc: 6
+  min_detection_confidence: 0.45
+  severity_thresholds:
+    low: 20
+    medium: 45
+    high: 70
+    critical: 90
+
+ai:
+  detector_backend: "yolo"
+  vlm_backend: "unconfigured"      # Planned: Gemini via google-genai (Phase 5+)
+  vlm_model: null                  # Must be verified against SDK/API before selection
+
+yolo:
+  model_path: "models/yolo26n.pt"
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  device: "auto"                   # "auto", "cpu", or "cuda:0"
+  imgsz: 640
+  auto_download: false             # Download pretrained weights only when requested
+  supported_classes:
+    - "person"
+    - "car"
+    - "truck"
+    - "bus"
+    - "motorcycle"
+    - "bicycle"
+
+simulation:
+  default_seed: 42
+  default_drone_id: "aeroguard-drone-01"
+  default_step_seconds: 10
+  frame_width: 640
+  frame_height: 360
+  output_root: "data/simulated_patrols"
+
+processing:
+  supported_video_extensions:
+    - ".mp4"
+    - ".avi"
+    - ".mov"
+    - ".mkv"
+  default_sample_interval_seconds: 1.0
+  target_width: 640
+  target_height: 360
+  preserve_aspect_ratio: true
+  jpeg_quality: 90
+  max_sync_tolerance_seconds: 5.0
